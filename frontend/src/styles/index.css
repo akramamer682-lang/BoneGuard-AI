@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary-dark: #021024;
+  --bg-primary-navy: #052659;
+  --color-secondary-blue: #5483b3;
+  --color-light-blue: #7da0ca;
+  --color-lightest-blue: #c1e8ff;
+  --surface-canvas: #edf6fc;
+  --surface-white: #ffffff;
+  --text-dark: #021024;
+  --text-muted: #35547a;
+  --font-bell-mt: 'Bell MT', Georgia, 'Times New Roman', serif;
+}
+
+/* System Bell MT integration (uses installed local Bell MT fonts where available) */
+@font-face {
+  font-family: 'Bell MT';
+  src: local('Bell MT Italic'), local('BellMT-Italic'), local('Bell MT');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bell MT';
+  src: local('Bell MT Bold'), local('BellMT-Bold'), local('Bell MT');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@layer base {
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-bell-mt);
+    font-style: italic;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-dark);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: rgba(84, 131, 179, 0.32);
+  }
+
+  input,
+  select,
+  textarea {
+    background-color: var(--surface-white);
+    color: var(--text-dark);
+  }
+}
+
+/* Professional GPU-accelerated UI animations */
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.page-enter {
+  animation: pageFadeSlide 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card-enter {
+  animation: cardFadeUp 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modal-backdrop-enter {
+  animation: modalBackdropFade 200ms ease-out both;
+}
+
+.modal-panel-enter {
+  animation: modalPanelScale 230ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.toast-enter {
+  animation: toastSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dropdown-enter {
+  animation: dropdownReveal 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger-1 {
+  animation-delay: 40ms;
+}
+.stagger-2 {
+  animation-delay: 80ms;
+}
+.stagger-3 {
+  animation-delay: 120ms;
+}
+.stagger-4 {
+  animation-delay: 160ms;
+}
+.stagger-5 {
+  animation-delay: 200ms;
+}
+.stagger-6 {
+  animation-delay: 240ms;
+}
+
+/* Respect user reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .card-enter,
+  .modal-backdrop-enter,
+  .modal-panel-enter,
+  .toast-enter,
+  .dropdown-enter {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body {
+    background-color: #ffffff !important;
+    color: #021024 !important;
+  }
+}
