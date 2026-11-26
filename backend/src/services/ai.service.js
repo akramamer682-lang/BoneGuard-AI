@@ -374,6 +374,36 @@ class AiService {
     }
 
     if (env.aiProvider === 'external') {
+      if (env.isVercel) {
+        try {
+          await Analysis.findByIdAndUpdate(analysisId, {
+            status: 'Processing',
+            processingStartedAt: new Date(),
+            source: 'real',
+          });
+          const refreshed = await Analysis.findById(analysisId);
+          const externalOutcome = await this._callExternalApi({
+            analysis: refreshed,
+            study,
+          });
+
+          if (externalOutcome.asyncPending) {
+            await Analysis.findByIdAndUpdate(analysisId, {
+              externalJobId: externalOutcome.externalJobId,
+              status: 'Processing',
+            });
+          } else {
+            await this._markCompleted(analysisId, externalOutcome.result);
+          }
+        } catch (error) {
+          await this._markFailed(
+            analysisId,
+            error?.response?.data?.message || error.message || 'External AI service error'
+          );
+        }
+        return await Analysis.findById(analysisId);
+      }
+
       setImmediate(async () => {
         try {
           await Analysis.findByIdAndUpdate(analysisId, {
@@ -403,6 +433,12 @@ class AiService {
         }
       });
 
+      return analysis;
+    }
+
+    if (env.isVercel) {
+      analysis.processingStartedAt = new Date();
+      await analysis.save();
       return analysis;
     }
 
@@ -456,6 +492,47 @@ class AiService {
     activeTimers.add(timer1);
 
     return analysis;
+  }
+
+  async syncMockProgressIfServerless(analysis) {
+    if (
+      !env.isVercel ||
+      !analysis ||
+      analysis.source !== 'mock' ||
+      !['Queued', 'Processing'].includes(analysis.status)
+    ) {
+      return analysis;
+    }
+
+    const startedAt = analysis.processingStartedAt || analysis.updatedAt || analysis.createdAt;
+    const elapsedMs = Date.now() - new Date(startedAt).getTime();
+    const totalDelayMs = Math.max(400, Math.min(2000, env.aiMockSimulateDelayMs || 1200));
+    const halfDelayMs = Math.floor(totalDelayMs / 2);
+
+    if (elapsedMs < halfDelayMs) {
+      return analysis;
+    }
+
+    if (elapsedMs < totalDelayMs && analysis.status === 'Queued') {
+      analysis.status = 'Processing';
+      await analysis.save();
+      return analysis;
+    }
+
+    const shouldFail =
+      analysis.simulateFailure ||
+      (env.aiMockFailureRate > 0 && Math.random() < env.aiMockFailureRate);
+
+    if (shouldFail) {
+      return await this._markFailed(
+        analysis._id,
+        'Simulated mock AI inference failure (test/dev mode).'
+      );
+    }
+
+    const study = await Study.findById(analysis.studyId);
+    const mockResult = generateMockAiResult({ analysis, study });
+    return await this._markCompleted(analysis._id, mockResult);
   }
 
   clearPendingTimers() {

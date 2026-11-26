@@ -6,6 +6,7 @@ const ApiResponse = require('../utils/ApiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 const { pickAllowedFields } = require('../utils/sanitize');
 const {
+  CSRF_COOKIE_NAME,
   generateJwtToken,
   setAuthCookies,
   clearAuthCookies,
@@ -164,6 +165,7 @@ const resetPassword = asyncHandler(async (req, res) => {
 const getMe = asyncHandler(async (req, res) => {
   return ApiResponse.send(res, 200, 'Authenticated profile retrieved', {
     user: req.user.toJSON(),
+    csrfToken: req.cookies?.[CSRF_COOKIE_NAME] || null,
   });
 });
 

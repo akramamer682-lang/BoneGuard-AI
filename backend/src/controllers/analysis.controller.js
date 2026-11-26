@@ -144,6 +144,14 @@ const getAnalysisById = asyncHandler(async (req, res) => {
       .populate('patientId', 'fullName patientCode dateOfBirth gender')
       .populate('studyId', 'studyCode modality bodyPart studyDate clinicalIndication')
       .populate('createdBy', 'fullName role');
+  } else if (analysis.source === 'mock' && ['Queued', 'Processing'].includes(analysis.status)) {
+    const progressed = await aiService.syncMockProgressIfServerless(analysis);
+    if (progressed && progressed.status !== analysis.status) {
+      analysis = await Analysis.findById(req.params.id)
+        .populate('patientId', 'fullName patientCode dateOfBirth gender')
+        .populate('studyId', 'studyCode modality bodyPart studyDate clinicalIndication')
+        .populate('createdBy', 'fullName role');
+    }
   }
 
   return ApiResponse.send(res, 200, 'Analysis details retrieved', { analysis });
@@ -159,6 +167,8 @@ const getAnalysisStatus = asyncHandler(async (req, res) => {
     analysis.externalJobId
   ) {
     analysis = await aiService.checkExternalStatus(analysis);
+  } else if (analysis.source === 'mock' && ['Queued', 'Processing'].includes(analysis.status)) {
+    analysis = await aiService.syncMockProgressIfServerless(analysis);
   }
 
   return ApiResponse.send(res, 200, 'Analysis status retrieved', {

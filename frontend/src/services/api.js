@@ -1,10 +1,43 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+function normalizeApiBaseUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return 'http://localhost:5000/api';
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+}
+
+const API_BASE_URL = normalizeApiBaseUrl(
+  import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL
+);
+
+const CSRF_STORAGE_KEY = 'boneguard_csrf_token';
+let inMemoryCsrfToken = null;
 
 function getCookie(name) {
   const match = document.cookie.match(new RegExp(`(^| )${name}=([^;]+)`));
   return match ? decodeURIComponent(match[2]) : null;
+}
+
+function getStoredCsrfToken() {
+  if (inMemoryCsrfToken) return inMemoryCsrfToken;
+  try {
+    return window.sessionStorage?.getItem(CSRF_STORAGE_KEY) || null;
+  } catch {
+    return null;
+  }
+}
+
+function setStoredCsrfToken(token) {
+  inMemoryCsrfToken = token || null;
+  try {
+    if (token) {
+      window.sessionStorage?.setItem(CSRF_STORAGE_KEY, token);
+    } else {
+      window.sessionStorage?.removeItem(CSRF_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
 }
 
 const api = axios.create({
@@ -16,7 +49,7 @@ const api = axios.create({
 api.interceptors.request.use((config) => {
   const method = (config.method || 'get').toUpperCase();
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
-    const csrf = getCookie('boneguard_csrf');
+    const csrf = getCookie('boneguard_csrf') || getStoredCsrfToken();
     if (csrf) {
       config.headers['X-CSRF-Token'] = csrf;
     }
@@ -25,7 +58,16 @@ api.interceptors.request.use((config) => {
 });
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const csrfFromPayload = response?.data?.data?.csrfToken;
+    if (csrfFromPayload) {
+      setStoredCsrfToken(csrfFromPayload);
+    }
+    if (response?.config?.url?.includes('/auth/logout')) {
+      setStoredCsrfToken(null);
+    }
+    return response;
+  },
   (error) => {
     const message =
       error?.response?.data?.message ||

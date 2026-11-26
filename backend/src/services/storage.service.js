@@ -49,10 +49,21 @@ class LocalStorageProvider {
   }
 
   async getFile(storageKey) {
-    const { resolved } = this._resolveSafePath(storageKey);
+    const { resolved, normalizedKey } = this._resolveSafePath(storageKey);
     try {
       return await fs.readFile(resolved);
     } catch (error) {
+      if (error.code === 'ENOENT' && env.isVercel) {
+        const bundledFallback = path.resolve(__dirname, '../../uploads', normalizedKey);
+        const bundledRoot = path.resolve(__dirname, '../../uploads');
+        if (bundledFallback.startsWith(bundledRoot + path.sep)) {
+          try {
+            return await fs.readFile(bundledFallback);
+          } catch {
+            // Fall through to 404
+          }
+        }
+      }
       if (error.code === 'ENOENT') {
         throw new ApiError(404, 'Stored medical image file could not be found');
       }

@@ -6,6 +6,7 @@ const rateLimit = require('express-rate-limit');
 const mongoose = require('mongoose');
 
 const env = require('./config/environment');
+const { connectDatabase } = require('./config/database');
 const { sanitizeValue } = require('./utils/sanitize');
 const { verifyCsrf, authenticate } = require('./middleware/auth.middleware');
 const { notFoundHandler, errorHandler } = require('./middleware/error.middleware');
@@ -77,16 +78,44 @@ app.use((req, _res, next) => {
 // CSRF protection for cookie-authenticated mutating requests
 app.use('/api', verifyCsrf);
 
-// Health Check Endpoint
-app.get('/api/health', (_req, res) => {
+// Root Endpoint
+app.get('/', (_req, res) => {
+  return ApiResponse.send(res, 200, 'BoneGuard AI API', {
+    service: 'boneguard-ai-backend',
+    status: 'online',
+    health: '/api/health',
+  });
+});
+
+// Health Check Endpoint (ensures DB connection on serverless cold start)
+app.get('/api/health', async (_req, res) => {
+  let dbError = null;
+  if (mongoose.connection.readyState !== 1) {
+    try {
+      await connectDatabase();
+    } catch (error) {
+      dbError = error.message;
+    }
+  }
   const dbReady = mongoose.connection.readyState === 1;
   return ApiResponse.send(res, dbReady ? 200 : 503, 'BoneGuard AI API Health Check', {
     status: dbReady ? 'healthy' : 'degraded',
     database: dbReady ? 'connected' : 'disconnected',
+    ...(dbError && !env.isProduction ? { databaseError: dbError } : {}),
     environment: env.nodeEnv,
     aiProvider: aiService.getProviderInfo(),
     timestamp: new Date().toISOString(),
   });
+});
+
+// Ensure MongoDB connection is established before any DB-dependent API routes execute
+app.use('/api', async (_req, _res, next) => {
+  try {
+    await connectDatabase();
+    return next();
+  } catch (error) {
+    return next(error);
+  }
 });
 
 // System Info Endpoint for Settings Page (no secrets exposed)
