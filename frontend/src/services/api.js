@@ -6,9 +6,15 @@ function normalizeApiBaseUrl(rawUrl) {
   return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
 }
 
-const API_BASE_URL = normalizeApiBaseUrl(
-  import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL
-);
+const API_BASE_URL = (function () {
+  const raw = import.meta.env.VITE_API_URL?.trim();
+  if (!raw) {
+    console.error('VITE_API_URL is not defined');
+    return '';
+  }
+  const trimmed = raw.replace(/\\/+$/, '');
+  return `${trimmed}/api`;
+})();
 
 const CSRF_STORAGE_KEY = 'boneguard_csrf_token';
 let inMemoryCsrfToken = null;
@@ -44,6 +50,7 @@ const api = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,
   timeout: 30000,
+  headers: { 'Content-Type': 'application/json' },
 });
 
 api.interceptors.request.use((config) => {
