@@ -2,7 +2,9 @@ const path = require('path');
 const os = require('os');
 const dotenv = require('dotenv');
 
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+if (!process.env.VERCEL) {
+  dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+}
 
 const parseList = (value, fallback) => {
   if (!value) return fallback;
