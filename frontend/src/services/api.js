@@ -12,7 +12,7 @@ const API_BASE_URL = (function () {
     console.error('VITE_API_URL is not defined');
     return '';
   }
-  const trimmed = raw.replace(/\\/+$/, '');
+  const trimmed = raw.replace(/\/+$/, '');
   return `${trimmed}/api`;
 })();
 
