@@ -13,6 +13,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '../../context/AuthContext';
 import { dashboardService } from '../../services/dashboard.service';
+import { ThemeSwitcher } from '../common/ThemeSwitcher';
 
 const ROUTE_TITLES = [
   { prefix: '/dashboard', title: 'Clinical Dashboard', crumbs: ['Home', 'Dashboard'] },
@@ -120,7 +121,7 @@ export function TopBar({ onOpenMobileMenu }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
         {/* Quick Patient Search */}
         <form onSubmit={handleSearchSubmit} className="hidden md:flex items-center relative">
           <FontAwesomeIcon
@@ -135,6 +136,9 @@ export function TopBar({ onOpenMobileMenu }) {
             className="pl-8 pr-3 py-1.5 w-48 lg:w-60 text-sm rounded-md border border-palette-steel/60 bg-palette-navy text-white placeholder:text-palette-sky/80 focus:outline-none focus:border-palette-ice transition-colors"
           />
         </form>
+
+        {/* Theme Switcher */}
+        <ThemeSwitcher />
 
         {/* Current Date */}
         <div className="hidden xl:flex items-center gap-2 text-xs text-palette-ice px-2.5 py-1.5 rounded-md bg-palette-navy border border-palette-steel/50">

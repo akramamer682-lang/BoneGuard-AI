@@ -3,6 +3,8 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ToastProvider } from '../context/ToastContext';
 import { AuthProvider } from '../context/AuthContext';
+import { ThemeProvider } from '../context/ThemeContext';
+import { ThemeSwitcher } from '../components/common/ThemeSwitcher';
 import { AppRouter } from '../routes/AppRouter';
 import { MedicalImageViewer } from '../components/viewer/MedicalImageViewer';
 import { authService } from '../services/auth.service';
@@ -26,11 +28,13 @@ describe('BoneGuard AI Frontend Integration Tests', () => {
 
     render(
       <MemoryRouter initialEntries={['/dashboard']}>
-        <ToastProvider>
-          <AuthProvider>
-            <AppRouter />
-          </AuthProvider>
-        </ToastProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <AppRouter />
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
       </MemoryRouter>
     );
 
@@ -47,11 +51,13 @@ describe('BoneGuard AI Frontend Integration Tests', () => {
 
     render(
       <MemoryRouter initialEntries={['/login']}>
-        <ToastProvider>
-          <AuthProvider>
-            <AppRouter />
-          </AuthProvider>
-        </ToastProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <AppRouter />
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
       </MemoryRouter>
     );
 
@@ -104,5 +110,27 @@ describe('BoneGuard AI Frontend Integration Tests', () => {
     fireEvent.click(screen.getByRole('button', { name: /Compare/i }));
     expect(screen.getByText(/Original Radiograph/i)).toBeInTheDocument();
     expect(screen.getByText(/AI Overlay View/i)).toBeInTheDocument();
+  });
+
+  it('switches themes between Original and Holst and persists selection in localStorage', () => {
+    window.localStorage.removeItem('boneguard_theme');
+    document.documentElement.removeAttribute('data-theme');
+
+    render(
+      <ThemeProvider>
+        <ThemeSwitcher />
+      </ThemeProvider>
+    );
+
+    expect(document.documentElement.getAttribute('data-theme')).toBe('original');
+
+    const trigger = screen.getByTestId('theme-switcher-button');
+    fireEvent.click(trigger);
+
+    const holstOption = screen.getByTestId('theme-option-holst');
+    fireEvent.click(holstOption);
+
+    expect(document.documentElement.getAttribute('data-theme')).toBe('holst');
+    expect(window.localStorage.getItem('boneguard_theme')).toBe('holst');
   });
 });

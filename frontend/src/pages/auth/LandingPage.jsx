@@ -13,6 +13,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '../../context/AuthContext';
 import { Footer } from '../../components/layout/Footer';
+import { ThemeSwitcher } from '../../components/common/ThemeSwitcher';
 
 const FEATURES = [
   {
@@ -45,25 +46,26 @@ export function LandingPage() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#EDF6FC] text-palette-dark page-enter">
+    <div className="min-h-screen flex flex-col bg-palette-canvas text-palette-dark page-enter">
       {/* Top Navbar */}
       <header className="bg-palette-dark text-white border-b border-palette-steel/40 sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-md bg-palette-navy border border-palette-steel text-palette-ice flex items-center justify-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-md bg-palette-navy border border-palette-steel text-palette-ice flex items-center justify-center flex-shrink-0">
               <FontAwesomeIcon icon={faBone} />
             </div>
-            <div>
-              <span className="text-base font-bold tracking-wide text-white pr-1">
+            <div className="min-w-0">
+              <span className="text-base font-bold font-heading tracking-wide text-white pr-1">
                 BoneGuard AI
               </span>
-              <span className="hidden sm:inline text-xs text-palette-sky ml-2">
+              <span className="hidden md:inline text-xs text-palette-sky ml-2">
                 Medical Imaging Platform
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <ThemeSwitcher />
             {isAuthenticated ? (
               <Link
                 to="/dashboard"

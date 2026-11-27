@@ -8,7 +8,7 @@ export function ProtectedRoute({ children, allowedRoles = null }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#EDF6FC]">
+      <div className="min-h-screen flex items-center justify-center bg-palette-canvas">
         <LoadingSpinner label="Verifying secure clinical session..." />
       </div>
     );

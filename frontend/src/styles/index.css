@@ -2,34 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-primary-dark: #021024;
-  --bg-primary-navy: #052659;
-  --color-secondary-blue: #5483b3;
-  --color-light-blue: #7da0ca;
-  --color-lightest-blue: #c1e8ff;
-  --surface-canvas: #edf6fc;
-  --surface-white: #ffffff;
-  --text-dark: #021024;
-  --text-muted: #35547a;
-  --font-bell-mt: 'Bell MT', Georgia, 'Times New Roman', serif;
+:root,
+[data-theme='original'] {
+  /* Tailwind RGB triplet tokens */
+  --palette-dark: 2 16 36;
+  --palette-navy: 5 38 89;
+  --palette-steel: 84 131 179;
+  --palette-sky: 125 160 202;
+  --palette-ice: 193 232 255;
+  --palette-canvas: 237 246 252;
+  --palette-mint: 237 246 252;
+
+  /* Semantic theme tokens */
+  --color-primary: #052659;
+  --color-primary-hover: #021024;
+  --color-secondary: #5483b3;
+  --color-background: #edf6fc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #edf6fc;
+  --color-text: #021024;
+  --color-muted: #35547a;
+  --color-border: rgba(84, 131, 179, 0.35);
+  --color-accent: #c1e8ff;
+  --btn-secondary-bg: #5483b3;
+  --btn-secondary-hover: #052659;
+  --btn-secondary-text: #ffffff;
+  --btn-secondary-border: #5483b3;
+
+  /* Typography */
+  --font-heading: 'Bitter', Georgia, serif;
+  --font-body: 'Raleway', system-ui, -apple-system, sans-serif;
 }
 
-/* System Bell MT integration (uses installed local Bell MT fonts where available) */
-@font-face {
-  font-family: 'Bell MT';
-  src: local('Bell MT Italic'), local('BellMT-Italic'), local('Bell MT');
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
+[data-theme='holst'] {
+  /* Exact Holst 7-color palette as Tailwind RGB triplet tokens:
+     Forest Green #688F4D | Sage Green #88B06D | Soft Green #A6CC8F
+     Light Green #C6E6B3  | Pale Green #DBF2CE | Mint Cream #EBFAE3 | Off White #F8FFF5 */
+  --palette-dark: 104 143 77;
+  --palette-navy: 136 176 109;
+  --palette-steel: 166 204 143;
+  --palette-sky: 198 230 179;
+  --palette-ice: 219 242 206;
+  --palette-canvas: 248 255 245;
+  --palette-mint: 235 250 227;
 
-@font-face {
-  font-family: 'Bell MT';
-  src: local('Bell MT Bold'), local('BellMT-Bold'), local('Bell MT');
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
+  /* Semantic theme tokens */
+  --color-primary: #688f4d;
+  --color-primary-hover: #56793e;
+  --color-secondary: #88b06d;
+  --color-background: #f8fff5;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #ebfae3;
+  --color-text: #223516;
+  --color-muted: #4b6b36;
+  --color-border: #c6e6b3;
+  --color-accent: #dbf2ce;
+  --btn-secondary-bg: #dbf2ce;
+  --btn-secondary-hover: #c6e6b3;
+  --btn-secondary-text: #223516;
+  --btn-secondary-border: #88b06d;
+
+  /* Typography */
+  --font-heading: 'Bitter', Georgia, serif;
+  --font-body: 'Raleway', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -39,27 +74,87 @@
   input,
   select,
   textarea {
-    font-family: var(--font-bell-mt);
-    font-style: italic;
+    font-family: var(--font-body);
+    font-style: normal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-heading {
+    font-family: var(--font-heading);
   }
 
   body {
-    background-color: var(--surface-canvas);
-    color: var(--text-dark);
+    background-color: var(--color-background);
+    color: var(--color-text);
     line-height: 1.55;
     overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   * {
-    border-color: rgba(84, 131, 179, 0.32);
+    border-color: var(--color-border);
   }
 
   input,
   select,
   textarea {
-    background-color: var(--surface-white);
-    color: var(--text-dark);
+    background-color: var(--color-surface);
+    color: var(--color-text);
   }
+}
+
+/* Holst theme high-contrast text & subtle surface adjustments */
+[data-theme='holst'] .text-palette-dark {
+  color: var(--color-text);
+}
+
+[data-theme='holst'] .text-palette-navy {
+  color: #3f5e2a;
+}
+
+[data-theme='holst'] .text-palette-steel {
+  color: var(--color-muted);
+}
+
+[data-theme='holst'] .bg-palette-dark .text-palette-sky,
+[data-theme='holst'] header.bg-palette-dark .text-palette-sky,
+[data-theme='holst'] aside .text-palette-sky,
+[data-theme='holst'] footer.bg-palette-dark .text-palette-sky {
+  color: #ebfae3;
+}
+
+[data-theme='holst'] .bg-palette-dark .text-palette-ice,
+[data-theme='holst'] header.bg-palette-dark .text-palette-ice,
+[data-theme='holst'] aside .text-palette-ice,
+[data-theme='holst'] footer.bg-palette-dark .text-palette-ice {
+  color: #f8fff5;
+}
+
+[data-theme='holst'] .hover\:bg-palette-dark:hover {
+  background-color: var(--color-primary-hover);
+}
+
+[data-theme='holst'] .hover\:bg-palette-navy:hover {
+  background-color: #688f4d;
+}
+
+[data-theme='holst'] .bg-palette-ice\/25 {
+  background-color: rgba(235, 250, 227, 0.75);
+}
+
+[data-theme='holst'] .bg-palette-ice\/35 {
+  background-color: rgba(235, 250, 227, 0.85);
+}
+
+[data-theme='holst'] .bg-palette-ice\/50,
+[data-theme='holst'] .bg-palette-ice\/60,
+[data-theme='holst'] .bg-palette-ice\/70 {
+  background-color: rgba(219, 242, 206, 0.7);
 }
 
 /* Professional GPU-accelerated UI animations */

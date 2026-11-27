@@ -4,8 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BoneGuard AI — Medical Imaging Analysis Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Raleway:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('boneguard_theme');
+          if (saved === 'holst' || saved === 'original') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else {
+            document.documentElement.setAttribute('data-theme', 'original');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'original');
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-[#EDF6FC] text-palette-dark antialiased italic">
+  <body class="bg-palette-canvas text-palette-dark antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

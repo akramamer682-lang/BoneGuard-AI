@@ -14,9 +14,9 @@ export function Button({
 }) {
   const variants = {
     primary:
-      'bg-palette-navy hover:bg-palette-dark text-white border border-palette-dark shadow-subtle',
+      'bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white border border-[var(--color-primary-hover)] shadow-subtle',
     secondary:
-      'bg-palette-steel hover:bg-palette-navy text-white border border-palette-steel',
+      'bg-[var(--btn-secondary-bg)] hover:bg-[var(--btn-secondary-hover)] text-[var(--btn-secondary-text)] border border-[var(--btn-secondary-border)]',
     outline:
       'bg-white hover:bg-palette-ice/60 text-palette-dark border border-palette-steel',
     danger:

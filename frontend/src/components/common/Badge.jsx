@@ -2,7 +2,7 @@ const VARIANT_MAP = {
   Completed: 'bg-palette-ice text-palette-dark border-palette-steel',
   approved: 'bg-palette-ice text-palette-dark border-palette-steel',
   reviewed: 'bg-palette-ice text-palette-navy border-palette-steel',
-  real: 'bg-palette-navy text-white border-palette-dark',
+  real: 'bg-[var(--color-primary)] text-white border-[var(--color-primary-hover)]',
   Processing: 'bg-palette-sky/35 text-palette-dark border-palette-steel',
   Queued: 'bg-palette-sky/25 text-palette-navy border-palette-sky',
   Uploaded: 'bg-palette-ice/70 text-palette-navy border-palette-sky',

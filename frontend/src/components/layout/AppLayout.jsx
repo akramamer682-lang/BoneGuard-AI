@@ -14,7 +14,7 @@ export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-[#EDF6FC] text-palette-dark">
+    <div className="min-h-screen flex bg-palette-canvas text-palette-dark">
       <Sidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed((c) => !c)}
