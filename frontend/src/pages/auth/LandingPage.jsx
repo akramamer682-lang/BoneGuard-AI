@@ -54,8 +54,8 @@ export function LandingPage() {
             <div className="w-9 h-9 rounded-md bg-palette-navy border border-palette-steel text-palette-ice flex items-center justify-center flex-shrink-0">
               <FontAwesomeIcon icon={faBone} />
             </div>
-            <div className="min-w-0">
-              <span className="text-base font-bold font-heading tracking-wide text-white pr-1">
+            <div className="min-w-0 truncate">
+              <span className="text-sm sm:text-base font-bold font-heading tracking-wide text-white whitespace-nowrap pr-1">
                 BoneGuard AI
               </span>
               <span className="hidden md:inline text-xs text-palette-sky ml-2">
@@ -64,28 +64,29 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
             <ThemeSwitcher />
             {isAuthenticated ? (
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-palette-navy hover:bg-palette-steel text-white border border-palette-steel text-xs sm:text-sm font-medium transition-all duration-200 hover:scale-[1.02]"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-md bg-palette-navy hover:bg-palette-steel text-white border border-palette-steel text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 hover:scale-[1.02]"
               >
-                <span>Open Dashboard</span>
+                <span className="hidden sm:inline">Open Dashboard</span>
+                <span className="sm:hidden">Dashboard</span>
                 <FontAwesomeIcon icon={faArrowRight} />
               </Link>
             ) : (
               <>
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-palette-steel text-palette-ice hover:bg-palette-navy text-xs sm:text-sm font-medium transition-all duration-200 hover:scale-[1.02]"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-md border border-palette-steel text-palette-ice hover:bg-palette-navy text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 hover:scale-[1.02]"
                 >
                   <FontAwesomeIcon icon={faSignInAlt} />
                   <span>Sign In</span>
                 </Link>
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-palette-navy hover:bg-palette-steel text-white border border-palette-sky/50 text-xs sm:text-sm font-medium transition-all duration-200 hover:scale-[1.02]"
+                  className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-palette-navy hover:bg-palette-steel text-white border border-palette-sky/50 text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 hover:scale-[1.02]"
                 >
                   <FontAwesomeIcon icon={faUserPlus} />
                   <span>Register</span>
