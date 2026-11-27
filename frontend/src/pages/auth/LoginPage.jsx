@@ -12,7 +12,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [form, setForm] = useState({ email: '', password: 'DemoPass123!' });
+  const [form, setForm] = useState({ email: 'doctor@boneguard.demo', password: 'DemoPass123!' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
