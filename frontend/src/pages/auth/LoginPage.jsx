@@ -12,7 +12,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [form, setForm] = useState({ email: '', password: '' });
+  const [form, setForm] = useState({ email: '', password: 'DemoPass123!' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
